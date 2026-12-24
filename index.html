@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FlowBoard</title>
+  <meta name="description" content="A premium Trello-style Kanban board: projects, To Do / In Progress / Done, drag-and-drop, priorities, due dates, search, progress and dark/light mode. Works offline, stores everything locally.">
+  <meta name="theme-color" content="#0f1115">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/board.css">
+  <link rel="stylesheet" href="css/overlays.css">
+  <script>
+    // Apply the saved theme before first paint (no flash of the wrong mode).
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('flowboard:v1'));
+        var t = (s && (s.theme === 'dark' || s.theme === 'light')) ? s.theme
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="app" id="app">
+    <button class="scrim" id="scrim" type="button" aria-label="Close menu" hidden></button>
+
+    <aside class="sidebar" id="sidebar" aria-label="Projects">
+      <div class="brand">
+        <span class="brand-mark"><i data-icon="board"></i></span>
+        <span class="brand-name">FlowBoard</span>
+        <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Close menu"><i data-icon="x"></i></button>
+      </div>
+
+      <label class="search">
+        <span class="icon"><i data-icon="search"></i></span>
+        <input id="searchInput" type="search" placeholder="Search tasks…" autocomplete="off" aria-label="Search tasks">
+        <kbd>/</kbd>
+      </label>
+
+      <div class="sidebar-section">
+        <div class="sidebar-label">Projects <span id="boardCount"></span></div>
+        <nav class="board-list" id="boardList" aria-label="Boards"></nav>
+        <button class="new-board" id="newBoardBtn" type="button"><span class="icon"><i data-icon="plus"></i></span>New board</button>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="theme-switch" role="radiogroup" aria-label="Theme">
+          <button type="button" role="radio" aria-checked="false" data-theme-choice="system" title="Follow system"><i data-icon="monitor"></i><span>System</span></button>
+          <button type="button" role="radio" aria-checked="false" data-theme-choice="dark" title="Dark"><i data-icon="moon"></i><span>Dark</span></button>
+          <button type="button" role="radio" aria-checked="false" data-theme-choice="light" title="Light"><i data-icon="sun"></i><span>Light</span></button>
+        </div>
+        <p class="local-note"><span class="icon"><i data-icon="shield"></i></span>Saved on this device</p>
+      </div>
+    </aside>
+
+    <main class="board" id="board" aria-label="Board">
+      <header class="board-head" id="boardHead"></header>
+      <div class="columns" id="columns"></div>
+    </main>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+/* ---------- Design tokens ---------- */
+:root {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --fs-xs: 11px;
+  --fs-sm: 12.5px;
+  --fs-md: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+  --fs-2xl: 26px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 28px;
+
+  --r-xs: 6px;
+  --r-s: 8px;
+  --r-m: 12px;
+  --r-l: 18px;
+  --r-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-fast: 150ms;
+  --t-med: 280ms;
+  --t-slow: 600ms;
+
+  --sidebar-w: 264px;
+  --z-scene: 0;
+  --z-app: 2;
+  --z-scrim: 10;
+  --z-sidebar: 11;
+  --z-modal: 20;
+  --z-toast: 30;
+
+  /* brand + semantic colours are the same in both themes */
+  --indigo: #5b5ef6;
+  --indigo-soft: rgba(99, 102, 241, 0.16);
+  --prio-low: #8b95a9;
+  --prio-medium: #3b82f6;
+  --prio-high: #f59e0b;
+  --prio-urgent: #ef4444;
+  --ok: #22c55e;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1115;
+  --bg-2: #141821;
+  --sidebar: #0c0e12;
+  --surface: #171b24;
+  --surface-2: #1e2330;
+  --surface-3: #272d3c;
+  --column: #12151c;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #e8eaf0;
+  --text-2: #a3aab9;
+  --text-3: #8a93a6;
+  --accent: var(--indigo);
+  --accent-ink: #ffffff;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.25);
+  --prio-low-bg: rgba(139, 149, 169, 0.16);
+  --prio-medium-bg: rgba(59, 130, 246, 0.16);
+  --prio-high-bg: rgba(245, 158, 11, 0.16);
+  --prio-urgent-bg: rgba(239, 68, 68, 0.16);
+  /* text inks: saturated enough for AA on dark surfaces (the dot and the card bar keep the pure colours) */
+  --prio-low-ink: #aab3c5;
+  --prio-medium-ink: #60a5fa;
+  --prio-high-ink: #fbbf24;
+  --prio-urgent-ink: #f87171;
+  --grain: 0.03;
+  --vignette: rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f5f8;
+  --bg-2: #ffffff;
+  --sidebar: #fbfbfd;
+  --surface: #ffffff;
+  --surface-2: #f1f2f6;
+  --surface-3: #e7e9ef;
+  --column: #eef0f4;
+  --border: rgba(17, 24, 39, 0.08);
+  --border-strong: rgba(17, 24, 39, 0.18);
+  --text: #141824;
+  --text-2: #5b6374;
+  --text-3: #636b7a;
+  --accent: var(--indigo);
+  --accent-ink: #ffffff;
+  --shadow: 0 16px 40px rgba(20, 24, 36, 0.14), 0 2px 8px rgba(20, 24, 36, 0.06);
+  --shadow-sm: 0 1px 2px rgba(20, 24, 36, 0.08), 0 4px 14px rgba(20, 24, 36, 0.06);
+  --prio-low-bg: rgba(107, 114, 128, 0.12);
+  --prio-medium-bg: rgba(59, 130, 246, 0.12);
+  --prio-high-bg: rgba(245, 158, 11, 0.14);
+  --prio-urgent-bg: rgba(239, 68, 68, 0.12);
+  --prio-low-ink: #64748b;
+  --prio-medium-ink: #1d4ed8;
+  --prio-high-ink: #b45309;
+  --prio-urgent-ink: #b91c1c;
+  --grain: 0.02;
+  --vignette: rgba(20, 24, 36, 0.03);
+}
