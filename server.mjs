@@ -6,7 +6,7 @@ import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
-const PORT = Number(process.env.PORT) || 4173;
+const PORT = Number(process.env.PORT) || 4174;
 // Loopback by default: the app is personal and has no login. HOST=0.0.0.0 exposes it on the network.
 const HOST = process.env.HOST || '127.0.0.1';
 
